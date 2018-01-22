@@ -128,7 +128,7 @@ Response:
     "enableTaskStartedNotifications": true,
     "enableCartOutOffCourseNotifications": false,
     "enableAreaPaceStatusNotifications": false,
-    “enableTaskStatusNotifications”: true - (is missed for now)
+    "enableTaskStatusNotifications": true - (is missed on BE for now)
 }
 ```
 
@@ -606,7 +606,7 @@ For a single and multiple user:
             "paceStatus" : ""
        }
 }
-
+```
 _**Notification Icon:**_ ![](https://github.com/ppashchenko/wikitest/blob/master/images/pace-BEHIND.png?raw=true) 
 
 _**Title:**_ “Asset” + Asset name (for example “Cart 25”)
@@ -619,8 +619,12 @@ _**Displayed screen after tapping event row:**_ Asset Profile
 
 
 ### 2.3.3 An asset is on pace - Ok
-List Of Notifications
+
+_**List Of Notifications:**_
+
 JSON event object in Response example:
+
+```json
 {
             "id": 537825,
             "type": "fiq_asset_pace_status_changed",
@@ -643,35 +647,50 @@ JSON event object in Response example:
             },
             "message": "Cart Cart 25 is now on pace. Cart started on 1 at 8:56 AM",
             "hide": false
-        }
-Notification Icon: 
-Title: “Asset” + Asset name (for example “Cart 25”)
-Text: “Asset Pace Changed”
-Time: Field “created” from JSON event object with course time zone correction
-Displayed screen after tapping event row: Asset Profile
-Push notification
+}
+```
+
+_**Notification Icon:**_ ![](https://github.com/ppashchenko/wikitest/blob/master/images/pace-ON_TIME.png?raw=true) 
+
+_**Title:**_ “Asset” + Asset name (for example “Cart 25”)
+
+_**Text:**_ “Asset Pace Changed”
+
+_**Time:**_ Field “created” from JSON event object with course time zone correction
+
+_**Displayed screen after tapping event row:**_ Asset Profile
+
+_**Push notification:**_
+
 JSON body of push notification example:
+
 For a single and multiple user:
+```json
 {
-"aps" : {
-         		"title" : "Asset Alert ",
-       		"alert" : "Cart Cart 25 is now on pace. Cart started on 1 at 8:56 AM",   
-       		"sound" : "default"
+        "aps" : {
+            "title" : "Asset Alert ",
+       	    "alert" : "Cart Cart 25 is now on pace. Cart started on 1 at 8:56 AM",   
+       	    "sound" : "default"
    	},
    	"assetPayload" : {
-"Id":"",
-"courseId":"",
-"assetId":"",
-"dateTime":"",
-"paceStatus":""
+            "Id":"",
+            "courseId":"",
+            "assetId":"",
+            "dateTime":"",
+            "paceStatus":""
+       }
 }
-}
-2.4 Task started (fiq_task_started)
-Roles: FIQ_ADMIN
-It happens when task for an asset was started or resumed:
-List Of Notifications
+```
+
+## 2.4 Task started (fiq_task_started)
+
+_**Roles:**_ FIQ_ADMIN
+
+It happens when task for an asset was started or resumed
+
+_**List Of Notifications:**_
 JSON event object in Response example:
- 
+```json 
 {
             "id": 612384,
             "type": "fiq_task_started",
@@ -703,36 +722,51 @@ JSON event object in Response example:
             },
             "message": "WaterCart #2 started work on 8th Tee Box at 1:51 PM",
             "hide": false
-        }
-Notification Icon:  (if assigment type is Mower or Equipment ) or
- 		           (if assigment type is Staff) 
-Title: Asset name (for example “WaterCart #2”)
-Text: “started work on ” (or “resumed work on” depends on payload.resumed)  + Area Name (for example “8th Tee Box”) 
-Time: Field “created” from JSON event object with course time zone correction
-Displayed screen after tapping event row: Asset Profile
-Push notification
+}
+```
+
+_**Notification Icon:**_ ![](https://github.com/ppashchenko/wikitest/blob/master/images/menu-bottom-mower-active.png?raw=true)  (if assigment type is Mower or Equipment ) or ![](https://github.com/ppashchenko/wikitest/blob/master/images/menu-bottom-staff-active.png?raw=true) (if assigment type is Staff)
+ 
+_**Title:**_ Asset name (for example “WaterCart #2”)
+
+_**Text:**_ “started work on ” (or “resumed work on” depends on payload.resumed)  + Area Name (for example “8th Tee Box”) 
+
+_**Time:**_ Field “created” from JSON event object with course time zone correction
+
+_**Displayed screen after tapping event row:**_ Asset Profile
+
+_**Push notification:**_
+
 JSON body of push notification example:
+
 For a single and multiple user:
+```json
 {
-"aps" : {
-         		"title" : "Task Alert",
-       		"alert" : "WaterCart #2 started(resumed) work on 8th Tee Box at 1:51 PM",   
-       		"sound" : "default"
+        "aps" : {
+            "title" : "Task Alert",
+       	    "alert" : "WaterCart #2 started(resumed) work on 8th Tee Box at 1:51 PM",   
+       	    "sound" : "default"
    	},
    	"taskPayload" : {
-"Id":"",
-"assetId":"",
-"areaId":"",
-"courseId":"",
-"dateTime":""
+            "Id" : "",
+            "assetId" : "",
+            "areaId" : "",
+            "courseId" : "",
+            "dateTime" : ""
+         }
 }
-}
-2.5 Task finished (fiq_task_finished)
-Roles: FIQ_ADMIN
-It happens when task for an asset was finished or canceled:
-List Of Notifications
+```
+
+## 2.5 Task finished (fiq_task_finished)
+
+_**Roles:**_ FIQ_ADMIN
+
+It happens when task for an asset was finished or canceled
+
+_**List Of Notifications:**_
+
 JSON event object in Response example:
- 
+```json
 {
             "id": 572942,
             "type": "fiq_task_finished",
@@ -764,38 +798,55 @@ JSON event object in Response example:
 	"message": "WaterCart #2 canceled work on 9th Fairway at 7:28 AM",
             "hide": false
 }
-Notification Icon:  (if assigment type is Mower or Equipment ) or
- 		           (if assigment type is Staff) 
-Title: Asset name (for example “WaterCart #2”)
-Text: “finished work on ” (or “canceled work” depends on payload.canceled)  + Area Name (for example “8th Tee Box”) 
-Time: Field “created” from JSON event object with course time zone correction
-Displayed screen after tapping event row: Asset Profile
-Push notification
+```
+
+_**Notification Icon:**_ ![](https://github.com/ppashchenko/wikitest/blob/master/images/menu-bottom-mower-active.png?raw=true)  (if assigment type is Mower or Equipment ) or ![](https://github.com/ppashchenko/wikitest/blob/master/images/menu-bottom-staff-active.png?raw=true) (if assigment type is Staff)
+ 
+_**Title:**_ Asset name (for example “WaterCart #2”)
+
+_**Text:**_ “finished work on ” (or “canceled work” depends on payload.canceled)  + Area Name (for example “8th Tee Box”) 
+
+_**Time:**_ Field “created” from JSON event object with course time zone correction
+
+_**Displayed screen after tapping event row:**_ Asset Profile
+
+_**Push notification**_
+
 JSON body of push notification example:
+
 For a single and multiple user:
+```json
 {
-"aps" : {
-         		"title" : "Task Alert",
-       		"alert" : "WaterCart #2 finished(canceled) work on 8th Tee Box at 1:51 PM",   
-       		"sound" : "default"
+        "aps" : {
+            "title" : "Task Alert",
+       	    "alert" : "WaterCart #2 finished(canceled) work on 8th Tee Box at 1:51 PM",   
+       	    "sound" : "default"
    	},
    	"taskPayload" : {
-"Id":"",
-"assetId":"",
-"areaId":"",
-"courseId":"",
-"dateTime":"",
-"totalTime":""
+            "Id":"",
+            "assetId":"",
+            "areaId":"",
+            "courseId":"",
+            "dateTime":"",
+            "totalTime":""
+       }
 }
-}
-2.6 Task pace changed (fiq_task_pace_changed)
-Roles: CUSTOMER_ADMIN, MAINTENANCE
+```
+
+## 2.6 Task pace changed (fiq_task_pace_changed)
+
+_**Roles:**_ CUSTOMER_ADMIN, MAINTENANCE
+
 It happens when:
-asset is behind current schedule by more than 5 minutes on an area doing a task - Warning
-asset is behind current schedule by more than 10 minutes on an area doing a task - Alarm
-2.6.1 An asset is behind current schedule by more than 5 minutes on an area doing a task - Warning
-List Of Notifications
+* asset is behind current schedule by more than 5 minutes on an area doing a task - Warning
+* asset is behind current schedule by more than 10 minutes on an area doing a task - Alarm
+
+### 2.6.1 An asset is behind current schedule by more than 5 minutes on an area doing a task - Warning
+
+_**List Of Notifications:**_
+
 JSON event object in Response example:
+```json
 {
             "id": 572794,
             "type": "fiq_task_pace_changed",
@@ -821,34 +872,47 @@ JSON event object in Response example:
             "taskId": 19977,
             "hide": false
 }
-Notification Icon: 
-Title: Asset name (for example “Toro Sprayer #1250”)
-Text: "is behind schedule by {payload.paceInMilliseconds to minutes} minutes on area {payload.areaName}”
-Time: Field “created” from JSON event object with course time zone correction
-Displayed screen after tapping event row: Area Profile
-Push notification
+```
+
+_**Notification Icon:**_ ![](https://github.com/ppashchenko/wikitest/blob/master/images/pace-DELAYED.png?raw=true) 
+
+_**Title:**_ Asset name (for example “Toro Sprayer #1250”)
+
+_**Text:**_ "is behind schedule by {payload.paceInMilliseconds to minutes} minutes on area {payload.areaName}”
+
+_**Time:**_ Field “created” from JSON event object with course time zone correction
+
+_**Displayed screen after tapping event row:**_ Area Profile
+
+_**Push notification:**_
+
 JSON body of push notification example:
+
 For a single and multiple user:
+```json
 {
-"aps" : {
-         		"title" : "Task Alert",
-       		"alert" : "Toro Sprayer #1250 is behind current schedule by 17 minutes on area 14th Fairway doing Spraying",   
-       		"sound" : "default"
+        "aps" : {
+            "title" : "Task Alert",
+       	    "alert" : "Toro Sprayer #1250 is behind current schedule by 17 minutes on area 14th Fairway doing Spraying",   
+       	    "sound" : "default"
    	},
    	"taskPayload" : {
-"Id":"",
-"assetId":"",
-"areaId":"",
-"courseId":"",
-"dateTime":"",
-"totalTime":""
+            "Id":"",
+            "assetId":"",
+            "areaId":"",
+            "courseId":"",
+            "dateTime":"",
+            "totalTime":""
+       }
 }
-}
+``` 
  
- 
-2.6.2 An asset is behind current schedule by more than 10 minutes on an area doing a task - Warning
-List Of Notifications
+### 2.6.2 An asset is behind current schedule by more than 10 minutes on an area doing a task - Warning
+
+_**List Of Notifications:**_
+
 JSON event object in Response example:
+```json
 {
             "id": 572797,
             "type": "fiq_task_pace_changed",
@@ -874,38 +938,52 @@ JSON event object in Response example:
             "taskId": 19977,
             "hide": false
 }
-Notification Icon: 
-Title: Asset name (for example “Toro Sprayer #1250”)
-Text: "is behind schedule by {payload.paceInMilliseconds to minutes} minutes on area {payload.areaName}”
-Time: Field “created” from JSON event object with course time zone correction
-Displayed screen after tapping event row: Area Profile
-Push notification
+```
+
+_**Notification Icon:**_ ![](https://github.com/ppashchenko/wikitest/blob/master/images/pace-BEHIND.png?raw=true) 
+
+_**Title:**_ Asset name (for example “Toro Sprayer #1250”)
+
+_**Text:**_ "is behind schedule by {payload.paceInMilliseconds to minutes} minutes on area {payload.areaName}”
+
+_**Time:**_ Field “created” from JSON event object with course time zone correction
+
+_**Displayed screen after tapping event row:**_ Area Profile
+
+_**Push notification:**_
+
 JSON body of push notification example:
+
 For a single and multiple user:
+```json
 {
-"aps" : {
-         		"title" : "Task Alert",
-       		"alert" : "Toro Sprayer #1250 is behind current schedule by 62 minutes on area 14th Fairway doing Spraying",   
-       		"sound" : "default"
+        "aps" : {
+            "title" : "Task Alert",
+       	    "alert" : "Toro Sprayer #1250 is behind current schedule by 62 minutes on area 14th Fairway doing Spraying",   
+       	    "sound" : "default"
    	},
    	"taskPayload" : {
-"Id":"",
-"assetId":"",
-"areaId":"",
-"courseId":"",
-"dateTime":"",
-"totalTime":""
+            "Id" : "",
+            "assetId" : "",
+            "areaId" : "",
+            "courseId" : "",
+            "dateTime" : "",
+            "totalTime" : ""
+       }
 }
-}
+```
  
-2.7 Maintenance interfering play (fiq_maintenance_interfering_play)
-Roles: CUSTOMER_ADMIN, MAINTENANCE
+## 2.7 Maintenance interfering play (fiq_maintenance_interfering_play)
+
+_**Roles:**_ CUSTOMER_ADMIN, MAINTENANCE
+
 It happens when a maintenance interfering play - Warning. When hole is played and maintenance asset entering.
-List Of Notifications
+
+_**List Of Notifications:**_
+
 JSON event object in Response example:
- 
-{"\(NetworkManager.API_URL)/users/notification"
- 
+```json 
+{
             "id": 574878,
             "type": "fiq_maintenance_interfering_play",
             "created": 1512579843962,
@@ -922,86 +1000,114 @@ JSON event object in Response example:
             "message": "WaterCart #1 is interfering play on Hole #9",
             "hide": false
  }
-Notification Icon: 
-Title: Asset name (for example “WaterCart #1”)
-Text: "is interfering play on Hole  {payload.holeName}”
-Time: Field “created” from JSON event object with course time zone correction
-Displayed screen after tapping event row: Hole
+```
+
+_**Notification Icon:**_ ![](https://github.com/ppashchenko/wikitest/blob/master/images/pace-DELAYED.png?raw=true) 
+
+_**Title:**_ Asset name (for example “WaterCart #1”)
+
+_**Text:**_ "is interfering play on Hole  {payload.holeName}”
+
+_**Time:**_ Field “created” from JSON event object with course time zone correction
+
+_**Displayed screen after tapping event row:**_ Hole
+
  
-Push notification
+_**Push notification:**_
+
 JSON body of push notification example:
  
 Single user:
+```json
 {
-"aps" : {
-         		"title" : "Maintenance interfering play",
-       		"alert" : "WaterCart #1 is interfering play on Hole #9",   
-       		"sound" : "default"
+        "aps" : {
+            "title" : "Maintenance interfering play",
+       	    "alert" : "WaterCart #1 is interfering play on Hole #9",   
+       	    "sound" : "default"
    	},
    	"maintenanceInterferingPayload" : {
-"courseId":"",
-"assetId":"",
-"assetName":"",
-"holeName":""
+            "courseId":"",
+            "assetId":"",
+            "assetName":"",
+            "holeName":""
+        }
 }
-}
+```
 Multiple user:
+```json
 {
-"aps" : {
-         		"title" : "Maintenance interfering play",
-       		"alert" : "WaterCart #1 is interfering play on Hole #9" at course Weston Golf Club”,   
-       	"sound" : "default"
-  },
- "maintenanceInterferingPayload" : {
-"courseId":"",
-"assetId":"",
-"assetName":"",
-"holeName":""
+        "aps" : {
+            "title" : "Maintenance interfering play",
+       	    "alert" : "WaterCart #1 is interfering play on Hole #9 at course Weston Golf Club",   
+       	    "sound" : "default"
+        },
+        "maintenanceInterferingPayload" : {
+            "courseId" : "",
+            "assetId" : "",
+            "assetName" : "",
+            "holeName" : ""
+       }
 }
-}
-2.8 Cart out off course (fiq_cart_out_off_course)
-Roles: FIQ_ADMIN, CUSTOMER_ADMIN, MAINTENANCE, GOLF_PRO
+```
+
+## 2.8 Cart out off course (fiq_cart_out_off_course)
+
+_**Roles:**_ FIQ_ADMIN, CUSTOMER_ADMIN, MAINTENANCE, GOLF_PRO
+
 It happens when a cart leaves course property boundary.
-List Of Notifications
-Not implemented on backend
+
+_**List Of Notifications:**_
+
+_Not implemented on backend_
  
-Push notification
+_**Push notification:**_
+
 JSON body of push notification example:
  
 Single and multiple user:
+```json
 {
-"aps" : {
-         		"title" : "Cart Out off course",
-       		"alert" : "Cart Cart #24 is out off course",   
-       		"sound" : "default"
+        "aps" : {
+            "title" : "Cart Out off course",
+       	    "alert" : "Cart Cart #24 is out off course",   
+       	    "sound" : "default"
    	},
    	"cartOutOffCoursePayload" : {
-"courseId":"",
-"cartId":"",
-"cartName":"",
-"cartStatus":""
+            "courseId" : "",
+            "cartId" : "",
+            "cartName" : "",
+            "cartStatus" : ""
+        }
 }
-}
-2.9 Cart rotation (fiq_cart_rotation )
-Roles: GOLF_PRO, CUSTOMER_ADMIN
-Condition:
+```
+
+## 2.9 Cart rotation (fiq_cart_rotation)
+
+_**Roles:**_ GOLF_PRO, CUSTOMER_ADMIN
+
+_**Condition:**_
 To make decision system uses normal distribution algorithm. If rotation hours value below 20% these carts should be put in rotation (max 4 carts per notification with lowest rotation hours). If above 80% the carts should be taken out of rotation (max 4 carts per notification with highest rotation hours).
-List Of Notifications
+
+_**List Of Notifications:**_
+
 Not implemented on backend
  
-Push notification
+_**Push notification:**_
+
 JSON body of push notification example:
  
 Single and multiple user:
+```json
 {
-"aps" : {
-         		"title" : "Cart Rotation",
-       	"alert" : "Cart Rotation for course 101 finished work on",   
-       	"sound" : "default"
-   },
-   "cartRotationPayload" : {
-"courseId":"",
-"assetsForRotation":""
+        "aps" : {
+            "title" : "Cart Rotation",
+       	    "alert" : "Cart Rotation for course 101 finished work on",   
+       	    "sound" : "default"
+        },
+        "cartRotationPayload" : {
+            "courseId" : "",
+            "assetsForRotation" : ""
+        }
 }
-}
+```
  
