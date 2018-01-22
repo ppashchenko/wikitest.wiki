@@ -1,10 +1,10 @@
-### Getting notifications
+## 1. Getting notifications
 
 There are 2 ways to get notifications in iPhone application
 * List Of Notifications
 * Push Notifications
 
-## 1.1 List Of Notifications 
+### 1.1 List Of Notifications 
 Left menu -> Notifications
 
 ![](https://github.com/ppashchenko/wikitest/blob/master/images/Screen%20Shot%202018-01-17%20at%2012.07.10.png?raw=true)
@@ -81,36 +81,26 @@ Table #1 Roles And Visible Notifications Types
 
 | # | Role           | Notifications types     |
 | - |:--------------:| :-----------------------|
-| 1 | FIQ_ADMIN      | fiq_task_finished, fiq_task_started, fiq_cart_out_off_course|
-| 2 | CUSTOMER_ADMIN |   $12 |
-| 3 | MAINTENANCE    |    $1 |
-| 4 | GOLF_PRO
+| 1 | FIQ_ADMIN      | fiq_task_finished,|
+|   |                | fiq_task_started,|
+|   |                | fiq_cart_out_off_course|
+| 2 | CUSTOMER_ADMIN | fiq_area_pace_status_changed, |
+|   |                | fiq_task_pace_changed,|
+|   |                | fiq_asset_pace_status_changed,|
+|   |                | fwiq_course_status_changed,|
+|   |                | fiq_maintenance_interfering_play,|
+|   |                | fiq_cart_out_off_course,|
+|   |                | fiq_cart_rotation |
+| 3 | MAINTENANCE    | fiq_area_pace_status_changed, 
+|   |                | fiq_task_pace_changed,|
+|   |                | fiq_maintenance_interfering_play,|
+|   |                | fiq_cart_out_off_course |
+| 4 | GOLF_PRO       | fiq_asset_pace_status_changed, |
+|   |                | fwiq_course_status_changed,|
+|   |                | fiq_cart_out_off_course,|
+|   |                | fiq_cart_rotation |
 
-Role
-Notification types
-1
-FIQ_ADMIN
-fiq_task_finished, 
-fiq_task_started, 
-fiq_cart_out_off_course
-2
-CUSTOMER_ADMIN
-fiq_area_pace_status_changed, 
-fiq_task_pace_changed, 
-fiq_asset_pace_status_changed, fwiq_course_status_changed, fiq_maintenance_interfering_play, 
-fiq_cart_out_off_course, fiq_cart_rotation
-3
-MAINTENANCE
-
-fiq_area_pace_status_changed, 
-fiq_task_pace_changed, 
-fiq_maintenance_interfering_play, 
-fiq_cart_out_off_course
-4
-GOLF_PRO
-fiq_asset_pace_status_changed, fwiq_course_status_changed,
- fiq_cart_out_off_course, fiq_cart_rotation
-1.2 Push Notifications
+## 1.2 Push Notifications
 This notification receives (BE->SNS->APNS->iPhone) instantly when an event happens
 
 Each push notification has Title and Alert fields. Content of these fields depends on notification - it describes in chapter 2 (Types of notifications)
