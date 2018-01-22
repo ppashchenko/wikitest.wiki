@@ -1,4 +1,19 @@
-# 1. Getting notifications
+[1. Getting notification](#1)
+* [1.1 List Of Notifications](#1.1)
+* [1.2 Push notifications](#1.2)
+
+[2. Types of notifications](#2)
+* [2.1 Course pace status changed (fwiq_course_status_changed)](#2.1)
+* [2.2 Area pace status changed (fiq_area_pace_status_changed)](#2.2)
+* [2.3 Asset pace status changed (fiq_asset_pace_status_changed)](#2.3)
+* [2.4 Task started (fiq_task_started)](#2.4)
+* [2.5 Task finished (fiq_task_ finished)](#2.5)
+* [2.6 Task pace changed (fiq_task_pace_changed)](#2.6)
+* [2.7 Maintenance interfering play (fiq_maintenance_interfering_play)](#2.7)
+* [2.8 Cart out off course (fiq_cart_out_off_course)](#2.8)
+* [2.9 Cart rotation (fiq_cart_rotation)](#2.9)
+
+# 1. Getting notification
 
 There are 2 ways to get notifications in iPhone application
 * List Of Notifications
