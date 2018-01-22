@@ -1,0 +1,886 @@
+Getting notifications
+There are 2 ways to get notifications in iPhone application
+List Of Notifications
+Push Notifications
+1.1 List Of Notifications 
+Left menu -> Notifications
+
+It uses REST endpoint - GET {{url}}/events/searchByLoggedUser/byCourse?courseId=101&page=0&size=25
+In response we get JSON array of event objects:
+{"content": [
+        {
+            "id": 471049,
+            "type": "fiq_task_finished",
+            "created": 1506338825339,
+            "courseId": 101,
+            "entityId": 950,
+            "entityType": "Asset",
+            "status": "OK",
+            "payload": {
+                "totalTime": "00:00:17",
+                "timeZoneId": "America/New_York",
+                "areaActiveStateChanged": true,
+                "singleCourse": true,
+                "canceled": true,
+                "courseName": "Weston Golf Club",
+                "areaId": 153,
+                "areaName": "6th Tee Box",
+                "assetId": 950,
+                "assetName": "BabyGator #4",
+                "startTime": "2017-09-25T11:26:47+00:00",
+                "endTime": "2017-09-25T11:27:04.477+00",
+                "courseId": 101,
+                "taskId": 86238
+            },
+            "message": "BabyGator #4 canceled work on 6th Tee Box at 7:27 AM",
+            "hide": false
+        },
+        {
+            "id": 471047,
+            "type": "fiq_task_started",
+            "created": 1506338812409,
+            "courseId": 101,
+            "entityId": 950,
+            "entityType": "Asset",
+            "status": "OK",
+            "payload": {
+                "timeZoneId": "America/New_York",
+                "areaActiveStateChanged": true,
+                "singleCourse": true,
+                "courseName": "Weston Golf Club",
+                "taskType": "Unknown Task",
+                "areaId": 153,
+                "areaName": "6th Tee Box",
+                "assetId": 950,
+                "assetName": "BabyGator #4",
+                "startTime": "2017-09-25T11:26:47+00:00",
+                "taskBenchmark": "00:18:28.4",
+                "resumed": false,
+                "courseId": 101,
+                "taskId": 86238
+            },
+            "message": "BabyGator #4 started work on 6th Tee Box at 7:26 AM",
+            "hide": false
+        },
+…. Etc.
+]
+The “payload” field is different for different types of notifications
+Each notification row has an icon and 3 fields Title, Text and Time. The type of icon and content of these fields depends on notification - it describes in chapter 2 (Types of notifications)
+Users with different role can see different set of type notifications in Notification List:
+Table #1 Roles And Visible Notifications Types
+
+Role
+Notification types
+1
+FIQ_ADMIN
+fiq_task_finished, 
+fiq_task_started, 
+fiq_cart_out_off_course
+2
+CUSTOMER_ADMIN
+fiq_area_pace_status_changed, 
+fiq_task_pace_changed, 
+fiq_asset_pace_status_changed, fwiq_course_status_changed, fiq_maintenance_interfering_play, 
+fiq_cart_out_off_course, fiq_cart_rotation
+3
+MAINTENANCE
+
+fiq_area_pace_status_changed, 
+fiq_task_pace_changed, 
+fiq_maintenance_interfering_play, 
+fiq_cart_out_off_course
+4
+GOLF_PRO
+fiq_asset_pace_status_changed, fwiq_course_status_changed,
+ fiq_cart_out_off_course, fiq_cart_rotation
+1.2 Push Notifications
+This notification receives (BE->SNS->APNS->iPhone) instantly when an event happens
+
+Each push notification has Title and Alert fields. Content of these fields depends on notification - it describes in chapter 2 (Types of notifications)
+.
+Push notifications settings 
+iPhone user can enable push notifications from iPhone Settings->FairwayIQ or from FairwayIQ application. After installing app push notifications are disabled by default  and when user go to More->Notifications and toggle the switcher “All Notification” the alert with asking for enable push notification appears. Also user can enable or disable particular type of push notification using switchers in this screen. Users with different role can see different set of type notifications in More->Notifications (see Table #1). 
+
+REST endpoint to get Notifications settings:  GET {{url}}/users/notification
+Response:
+{
+    "enableCourseStatusNotifications": true,
+    "enableAssetStatusNotifications": true,
+    "enableCartRotationNotifications": true,
+    "enableMaintenanceNotifications": true,
+    "enableTaskFinishedNotifications": true,
+    "enableNotifications": false,
+    "enableTaskStartedNotifications": true,
+    "enableCartOutOffCourseNotifications": false,
+    "enableAreaPaceStatusNotifications": false,
+    “enableTaskStatusNotifications”: true - (is missed for now)
+}
+To change notifications setting call: PUT {{url}}/users/notification/\(type!)/\((enable ? "enable" : "disable"))?courseId=\(String(describing: course))
+2. Types of notifications
+2.1 Course pace status changed (fwiq_course_status_changed)
+Roles: CUSTOMER_ADMIN, GOLF_PRO
+It happens in two cases:
+Course is playing behind benchmark. Course pace is more than 20% of benchmark - Alarm
+Course is ontime. Course pace is less than of benchmark - Ok
+2.1.1 Course is playing behind benchmark 
+List Of Notifications
+JSON event object in Response example:
+{
+            "id": 470528,
+            "type": "fwiq_course_status_changed",
+            "created": 1506279047295,
+            "courseId": 101,
+            "entityId": 101,
+            "entityType": "Course",
+            "status": "ALARM",
+            "payload": {
+                "currentCoursePaceSumInMillis": 14774000,
+                "courseName": "Weston Golf Club",
+                "currentPaceDeltaPositive": false,
+                "previousPaceDeltaPositive": true,
+                "currentCoursePaceDeltaInMinutes": 0,
+                "courseId": 101,
+                "singleCourse": true
+            },
+            "message": "Course is on time",
+            "hide": false
+  }
+Notification Icon: 
+Title: Course name (for example “Weston Golf Club”)
+Text: “Course Pace Changed”
+Time: Field “created” from JSON event object with course time zone correction
+Displayed screen after tapping event row: Course Pace
+Push notification
+JSON body of push notification example:
+Single user:
+{
+"aps" : {
+         		"title" : "Course Alert ",
+       		"alert" : "Course is playing 14  minutes  behind",   
+       		"sound" : "default"
+   	},
+   	"coursePayload" : {
+	"Id":"470527",
+"courseId":"101",
+"dateTime":"",
+"Pace":"",
+"currentCoursePaceDeltaInMinutes":"",
+"isCoursePaceDeltaPositive":""
+ 
+    	}
+}
+Multiple user:
+{
+"aps" : {
+         		"title" : "Course Alert ",
+       	"alert" : "Weston Golf Club is playing 14 minutes  behind",   
+       	"sound" : "default"
+  },
+  "coursePayload" : {
+	"Id":"470527",
+"courseId":"101",
+"dateTime":"",
+"Pace":"",
+"currentCoursePaceDeltaInMinutes":"",
+"isCoursePaceDeltaPositive":""
+ 
+  }
+} 
+2.1.2 Course is ontime
+List Of Notifications
+JSON event object in Response example:
+{
+            "id": 470527,
+            "type": "fwiq_course_status_changed",
+            "created": 1506279011287,
+            "courseId": 101,
+            "entityId": 101,
+            "entityType": "Course",
+            "status": "OK",
+            "payload": {
+                "currentCoursePaceSumInMillis": 14737000,
+                "courseName": "Weston Golf Club",
+                "currentPaceDeltaPositive": true,
+                "previousPaceDeltaPositive": false,
+                "currentCoursePaceDeltaInMinutes": 0,
+                "courseId": 101,
+                "singleCourse": true
+            },
+            "message": "Course is playing 0 minutes  behind",
+            "hide": false
+   }
+Notification Icon: 
+Title: Course name (for example “Weston Golf Club”)
+Text: “Course Pace Changed”
+Time: Field “created” from JSON event object with course time zone correction
+Displayed screen after tapping event row: Course Pace
+Push notification
+JSON body of push notification example:
+Single user:
+{
+"aps" : {
+         		"title" : "Course Alert ",
+       		"alert" : "Course is ontime",   
+       		"sound" : "default"
+   	},
+   	"coursePayload" : {
+"Id":"470527",
+"courseId":"101",
+"dateTime":"",
+"Pace":"",
+"currentCoursePaceDeltaInMinutes":"",
+"isCoursePaceDeltaPositive":""
+    	}
+}
+Multiple user
+{
+"aps" : {
+         		"title" : "Course Alert ",
+       	"alert" : "Weston Golf Club is ontime”,   
+       	"sound" : "default"
+  },
+  "coursePayload" : {
+	"Id":"470527",
+"courseId":"101",
+"dateTime":"",
+"Pace":"",
+"currentCoursePaceDeltaInMinutes":"",
+"isCoursePaceDeltaPositive":""
+ 
+  }
+} 
+2.2 Area pace status changed (fiq_area_pace_status_changed)
+Roles: MAINTENANCE, CUSTOMER_ADMIN
+It happens in two cases:
+An area pace is more than 20% of benchmark - Warning
+An area pace is more than 50% of benchmark - Alarm
+2.2.1 An area pace is more than 20% of benchmark - Warning 
+List Of Notifications
+JSON event object in Response example:
+{
+            "id": 572793,
+            "type": "fiq_area_pace_status_changed",
+            "created": 1512415496878,
+            "endTime": 1512415536720,
+            "courseId": 101,
+            "entityId": 180,
+            "entityType": "GeofenceArea",
+            "status": "WARNING",
+            "payload": {
+                "benchmarkInMilliseconds": 3166300,
+                "taskType": "Spraying",
+                "areaId": 180,
+                "areaName": "14th Fairway",
+                "assetId": 7686,
+                "paceStatus": "WARNING",
+                "courseId": 101,
+                "paceInMilliseconds": 3731688.234
+            },
+            "message": "14th Fairway area pace status has been changed to warning by Toro Sprayer #1250",
+            "assetId": 7686,
+            "hide": false
+}
+Notification Icon: 
+Title: Area name (for example “14th Fairway”)
+Text: “Pace status changed”
+Time: Field “created” from JSON event object with course time zone correction
+Displayed screen after tapping event row: Area Profile
+Push notification
+JSON body of push notification example:
+Single user:
+{
+"aps" : {
+         		"title" : "Area Alert ",
+       		"alert" : "14th Fairway is behind benchmark by 14 minutes",   
+       		"sound" : "default"
+   	},
+   	"areaPayload" : {
+"id":"",
+	"areaId":"",
+	"courseId":"",
+	"dateTime":"",
+	"paceStatus":"",
+	"taskType":"",
+	"paceInMilliseconds":"",
+	"benchmarkInMilliseconds":""
+    	}
+}
+Multiple user:
+{
+"aps" : {
+         		"title" : "Area Alert ",
+       	"alert" : "14th Fairway is behind benchmark by 14 minutes on course Weston Golf Club",   
+       	"sound" : "default"
+  },
+  "coursePayload" : {
+	"id":"",
+	"areaId":"",
+	"courseId":"",
+	"dateTime":"",
+	"paceStatus":"",
+	"taskType":"",
+	"paceInMilliseconds":"",
+	"benchmarkInMilliseconds":""
+  }
+} 
+ 
+2.2.2 An area pace is more than 50% of benchmark - Alarm 
+List Of Notifications
+JSON event object in Response example:
+{
+            "id": 572796,
+            "type": "fiq_area_pace_status_changed",
+            "created": 1512415536724,
+            "endTime": 1512416592955,
+            "courseId": 101,
+            "entityId": 180,
+            "entityType": "GeofenceArea",
+            "status": "ALARM",
+            "payload": {
+                "benchmarkInMilliseconds": 3166300,
+                "taskType": "Spraying",
+                "areaId": 180,
+                "areaName": "14th Fairway",
+                "assetId": 7686,
+                "paceStatus": "ALARM",
+                "courseId": 101,
+                "paceInMilliseconds": 3771734.762
+            },
+            "message": "14th Fairway area pace status has been changed to alarm by Toro Sprayer #1250",
+            "assetId": 7686,
+            "hide": false
+        }
+Notification Icon: 
+Title: Area name (for example “14th Fairway”)
+Text: “Pace status changed”
+Time: Field “created” from JSON event object with course time zone correction
+Displayed screen after tapping event row: Area Profile
+Push notification
+JSON body of push notification example:
+Single user:
+{
+"aps" : {
+         		"title" : "Area Alert ",
+       		"alert" : "14th Fairway is behind benchmark by 14 minutes",   
+       		"sound" : "default"
+   	},
+   	"areaPayload" : {
+"id":"",
+	"areaId":"",
+	"courseId":"",
+	"dateTime":"",
+	"paceStatus":"",
+	"taskType":"",
+	"paceInMilliseconds":"",
+	"benchmarkInMilliseconds":""
+    	}
+}
+Multiple user:
+{
+"aps" : {
+         		"title" : "Area Alert ",
+       	"alert" : "14th Fairway is behind benchmark by 14 minutes on course Weston Golf Club",   
+       	"sound" : "default"
+  },
+  "coursePayload" : {
+	"id":"",
+	"areaId":"",
+	"courseId":"",
+	"dateTime":"",
+	"paceStatus":"",
+	"taskType":"",
+	"paceInMilliseconds":"",
+	"benchmarkInMilliseconds":""
+  }
+} 
+ 
+2.3 Asset pace status changed (fiq_asset_pace_status_changed)
+Roles: CUSTOMER_ADMIN, GOLF_PRO
+It happens when:
+An asset pace is more than 20% of benchmark - Warning
+An asset pace is more than 50% of benchmark - Alarm
+An asset is on pace - Ok
+2.3.1 An asset pace is more than 20% of benchmark - Warning 
+List Of Notifications
+JSON event object in Response example:
+{
+            "id": 537845,
+            "type": "fiq_asset_pace_status_changed",
+            "created": 1508690431684,
+            "courseId": 101,
+            "entityId": 4245,
+            "entityType": "Asset",
+            "status": "WARNING",
+            "payload": {
+                "startHoleNumber": 1,
+                "previousPaceStatus": "ON_TIME",
+                "assetId": 4245,
+                "timeZoneId": "America/New_York",
+                "currentPaceStatus": "DELAYED",
+                "isPlayingInOrder": true,
+                "assetName": "J. Noone",
+                "startTime": "2017-10-22T13:10:08+00:00",
+                "courseId": 101,
+                "assetType": "Player"
+            },
+            "message": "Player J. Noone is slowing down. Player started on 1 at 9:10 AM",
+            "hide": false
+   }
+Notification Icon: 
+Title: “Asset” + Asset name (for example “Cart 25”)
+Text: “Asset Pace Changed”
+Time: Field “created” from JSON event object with course time zone correction
+Displayed screen after tapping event row: Asset Profile
+Push notification
+JSON body of push notification example:
+For a single and multiple user:
+{
+"aps" : {
+         		"title" : "Asset Alert ",
+       		"alert" : "Player J. Noone is slowing down. Player started on 1 at 9:10 AM",   
+       		"sound" : "default"
+   	},
+   	"assetPayload" : {
+"Id":"",
+"courseId":"",
+"assetId":"",
+"dateTime":"",
+"paceStatus":""
+}
+}
+2.3.2 An asset pace is more than 50% of benchmark - Alarm
+List Of Notifications
+JSON event object in Response example:
+{
+            "id": 537840,
+            "type": "fiq_asset_pace_status_changed",
+            "created": 1508690012608,
+            "courseId": 101,
+            "entityId": 2582,
+            "entityType": "Asset",
+            "status": "ALARM",
+            "payload": {
+                "startHoleNumber": 1,
+                "previousPaceStatus": "ON_TIME",
+                "assetId": 2582,
+                "timeZoneId": "America/New_York",
+                "currentPaceStatus": "BEHIND",
+                "isPlayingInOrder": true,
+                "assetName": "Cart 25",
+                "startTime": "2017-10-22T12:56:58+00:00",
+                "courseId": 101,
+                "assetType": "Cart"
+            },
+            "message": "Cart Cart 25 is playing behind. Cart started on 1 at 8:56 AM",
+            "hide": false
+  }
+Push notification
+JSON body of push notification example:
+For a single and multiple user:
+{
+"aps" : {
+         		"title" : "Asset Alert ",
+       		"alert" : "Cart Cart 25 is playing behind. Cart started on 1 at 8:56 AM",   
+       		"sound" : "default"
+   	},
+   	"assetPayload" : {
+"Id":"",
+"courseId":"",
+"assetId":"",
+"dateTime":"",
+"paceStatus":""
+}
+}
+Notification Icon: 
+Title: “Asset” + Asset name (for example “Cart 25”)
+Text: “Asset Pace Changed”
+Time: Field “created” from JSON event object with course time zone correction
+Displayed screen after tapping event row: Asset Profile
+2.3.3 An asset is on pace - Ok
+List Of Notifications
+JSON event object in Response example:
+{
+            "id": 537825,
+            "type": "fiq_asset_pace_status_changed",
+            "created": 1508688662387,
+            "courseId": 101,
+            "entityId": 2582,
+            "entityType": "Asset",
+            "status": "OK",
+            "payload": {
+                "startHoleNumber": 1,
+                "previousPaceStatus": "BEHIND",
+                "assetId": 2582,
+                "timeZoneId": "America/New_York",
+                "currentPaceStatus": "ON_TIME",
+                "isPlayingInOrder": true,
+                "assetName": "Cart 25",
+                "startTime": "2017-10-22T12:56:58+00:00",
+                "courseId": 101,
+                "assetType": "Cart"
+            },
+            "message": "Cart Cart 25 is now on pace. Cart started on 1 at 8:56 AM",
+            "hide": false
+        }
+Notification Icon: 
+Title: “Asset” + Asset name (for example “Cart 25”)
+Text: “Asset Pace Changed”
+Time: Field “created” from JSON event object with course time zone correction
+Displayed screen after tapping event row: Asset Profile
+Push notification
+JSON body of push notification example:
+For a single and multiple user:
+{
+"aps" : {
+         		"title" : "Asset Alert ",
+       		"alert" : "Cart Cart 25 is now on pace. Cart started on 1 at 8:56 AM",   
+       		"sound" : "default"
+   	},
+   	"assetPayload" : {
+"Id":"",
+"courseId":"",
+"assetId":"",
+"dateTime":"",
+"paceStatus":""
+}
+}
+2.4 Task started (fiq_task_started)
+Roles: FIQ_ADMIN
+It happens when task for an asset was started or resumed:
+List Of Notifications
+JSON event object in Response example:
+ 
+{
+            "id": 612384,
+            "type": "fiq_task_started",
+            "created": 1516128710438,
+            "courseId": 101,
+            "entityId": 957,
+            "entityType": "Asset",
+            "status": "OK",
+            "payload": {
+                "timeZoneId": "America/New_York",
+                "estimatedEnd": 1516129573000,
+                "taskTimeMinutes": 0.107928783333333,
+                "isNew": true,
+                "areaActiveStateChanged": false,
+                "fuelSpent": null,
+                "singleCourse": true,
+                "courseName": "Weston Golf Club",
+                "taskType": "Unknown Task",
+                "areaId": 157,
+                "areaName": "8th Tee Box",
+                "assetId": 957,
+                "name": "Unknown Task",
+                "assetName": "WaterCart #2",
+                "startTime": "2018-01-16T18:51:43+00:00",
+                "taskBenchmark": "00:14:30",
+                "resumed": false, // can be true
+                "courseId": 101,
+                "taskId": 122363
+            },
+            "message": "WaterCart #2 started work on 8th Tee Box at 1:51 PM",
+            "hide": false
+        }
+Notification Icon:  (if assigment type is Mower or Equipment ) or
+ 		           (if assigment type is Staff) 
+Title: Asset name (for example “WaterCart #2”)
+Text: “started work on ” (or “resumed work on” depends on payload.resumed)  + Area Name (for example “8th Tee Box”) 
+Time: Field “created” from JSON event object with course time zone correction
+Displayed screen after tapping event row: Asset Profile
+Push notification
+JSON body of push notification example:
+For a single and multiple user:
+{
+"aps" : {
+         		"title" : "Task Alert",
+       		"alert" : "WaterCart #2 started(resumed) work on 8th Tee Box at 1:51 PM",   
+       		"sound" : "default"
+   	},
+   	"taskPayload" : {
+"Id":"",
+"assetId":"",
+"areaId":"",
+"courseId":"",
+"dateTime":""
+}
+}
+2.5 Task finished (fiq_task_finished)
+Roles: FIQ_ADMIN
+It happens when task for an asset was finished or canceled:
+List Of Notifications
+JSON event object in Response example:
+ 
+{
+            "id": 572942,
+            "type": "fiq_task_finished",
+            "created": 1512476916748,
+            "courseId": 101,
+            "entityId": 957,
+            "entityType": "Asset",
+            "status": "OK",
+            "payload": {
+                "totalTime": "00:00:44",
+                "timeZoneId": "America/New_York",
+                "estimatedEnd": 1512478784913,
+                "isNew": false,
+                "areaActiveStateChanged": true,
+                "fuelSpent": null,
+                "singleCourse": true,
+                "canceled": true, // can be false
+                "courseName": "Weston Golf Club",
+                "areaId": 160,
+                "areaName": "9th Fairway",
+                "assetId": 957,
+                "name": "Unknown Task",
+                "assetName": "WaterCart #2",
+                "startTime": "2017-12-05T12:27:52+00:00",
+                "endTime": "2017-12-05T12:28:36.066+00",
+                "courseId": 101,
+                "taskId": 111456
+            }
+	"message": "WaterCart #2 canceled work on 9th Fairway at 7:28 AM",
+            "hide": false
+}
+Notification Icon:  (if assigment type is Mower or Equipment ) or
+ 		           (if assigment type is Staff) 
+Title: Asset name (for example “WaterCart #2”)
+Text: “finished work on ” (or “canceled work” depends on payload.canceled)  + Area Name (for example “8th Tee Box”) 
+Time: Field “created” from JSON event object with course time zone correction
+Displayed screen after tapping event row: Asset Profile
+Push notification
+JSON body of push notification example:
+For a single and multiple user:
+{
+"aps" : {
+         		"title" : "Task Alert",
+       		"alert" : "WaterCart #2 finished(canceled) work on 8th Tee Box at 1:51 PM",   
+       		"sound" : "default"
+   	},
+   	"taskPayload" : {
+"Id":"",
+"assetId":"",
+"areaId":"",
+"courseId":"",
+"dateTime":"",
+"totalTime":""
+}
+}
+2.6 Task pace changed (fiq_task_pace_changed)
+Roles: CUSTOMER_ADMIN, MAINTENANCE
+It happens when:
+asset is behind current schedule by more than 5 minutes on an area doing a task - Warning
+asset is behind current schedule by more than 10 minutes on an area doing a task - Alarm
+2.6.1 An asset is behind current schedule by more than 5 minutes on an area doing a task - Warning
+List Of Notifications
+JSON event object in Response example:
+{
+            "id": 572794,
+            "type": "fiq_task_pace_changed",
+            "created": 1512415497015,
+            "endTime": 1512415536877,
+            "courseId": 101,
+            "entityId": 19977,
+            "entityType": "Task",
+            "status": "WARNING",
+            "payload": {
+                "benchmarkInMilliseconds": 3166300,
+                "taskType": "Spraying",
+                "areaId": 180,
+                "areaName": "14th Fairway",
+                "assetId": 7686,
+                "paceStatus": "WARNING",
+                "courseId": 101,
+                "paceInMilliseconds": 3731688.234,
+                "taskId": 19977
+            },
+            "message": "Toro Sprayer #1250 is behind current schedule by {benchmarkPaceDelta} minutes on area 14th Fairway doing Spraying",
+            "assetId": 7686,
+            "taskId": 19977,
+            "hide": false
+}
+Notification Icon: 
+Title: Asset name (for example “Toro Sprayer #1250”)
+Text: "is behind schedule by {payload.paceInMilliseconds to minutes} minutes on area {payload.areaName}”
+Time: Field “created” from JSON event object with course time zone correction
+Displayed screen after tapping event row: Area Profile
+Push notification
+JSON body of push notification example:
+For a single and multiple user:
+{
+"aps" : {
+         		"title" : "Task Alert",
+       		"alert" : "Toro Sprayer #1250 is behind current schedule by 17 minutes on area 14th Fairway doing Spraying",   
+       		"sound" : "default"
+   	},
+   	"taskPayload" : {
+"Id":"",
+"assetId":"",
+"areaId":"",
+"courseId":"",
+"dateTime":"",
+"totalTime":""
+}
+}
+ 
+ 
+2.6.2 An asset is behind current schedule by more than 10 minutes on an area doing a task - Warning
+List Of Notifications
+JSON event object in Response example:
+{
+            "id": 572797,
+            "type": "fiq_task_pace_changed",
+            "created": 1512415536881,
+            "endTime": 1512416592959,
+            "courseId": 101,
+            "entityId": 19977,
+            "entityType": "Task",
+            "status": "ALARM",
+            "payload": {
+                "benchmarkInMilliseconds": 3166300,
+                "taskType": "Spraying",
+                "areaId": 180,
+                "areaName": "14th Fairway",
+                "assetId": 7686,
+                "paceStatus": "ALARM",
+                "courseId": 101,
+                "paceInMilliseconds": 3771734.762,
+                "taskId": 19977
+            },
+            "message": "Toro Sprayer #1250 is behind current schedule by {benchmarkPaceDelta} minutes on area 14th Fairway doing Spraying",
+            "assetId": 7686,
+            "taskId": 19977,
+            "hide": false
+}
+Notification Icon: 
+Title: Asset name (for example “Toro Sprayer #1250”)
+Text: "is behind schedule by {payload.paceInMilliseconds to minutes} minutes on area {payload.areaName}”
+Time: Field “created” from JSON event object with course time zone correction
+Displayed screen after tapping event row: Area Profile
+Push notification
+JSON body of push notification example:
+For a single and multiple user:
+{
+"aps" : {
+         		"title" : "Task Alert",
+       		"alert" : "Toro Sprayer #1250 is behind current schedule by 62 minutes on area 14th Fairway doing Spraying",   
+       		"sound" : "default"
+   	},
+   	"taskPayload" : {
+"Id":"",
+"assetId":"",
+"areaId":"",
+"courseId":"",
+"dateTime":"",
+"totalTime":""
+}
+}
+ 
+2.7 Maintenance interfering play (fiq_maintenance_interfering_play)
+Roles: CUSTOMER_ADMIN, MAINTENANCE
+It happens when a maintenance interfering play - Warning. When hole is played and maintenance asset entering.
+List Of Notifications
+JSON event object in Response example:
+ 
+{"\(NetworkManager.API_URL)/users/notification"
+ 
+            "id": 574878,
+            "type": "fiq_maintenance_interfering_play",
+            "created": 1512579843962,
+            "courseId": 101,
+            "entityId": 101,
+            "entityType": "Asset",
+            "status": "WARNING",
+            "payload": {
+                "assetId": 956,
+                "holeName": "Hole #9",
+                "assetName": "WaterCart #1",
+                "courseId": 101
+            },
+            "message": "WaterCart #1 is interfering play on Hole #9",
+            "hide": false
+ }
+Notification Icon: 
+Title: Asset name (for example “WaterCart #1”)
+Text: "is interfering play on Hole  {payload.holeName}”
+Time: Field “created” from JSON event object with course time zone correction
+Displayed screen after tapping event row: Hole
+ 
+Push notification
+JSON body of push notification example:
+ 
+Single user:
+{
+"aps" : {
+         		"title" : "Maintenance interfering play",
+       		"alert" : "WaterCart #1 is interfering play on Hole #9",   
+       		"sound" : "default"
+   	},
+   	"maintenanceInterferingPayload" : {
+"courseId":"",
+"assetId":"",
+"assetName":"",
+"holeName":""
+}
+}
+Multiple user:
+{
+"aps" : {
+         		"title" : "Maintenance interfering play",
+       		"alert" : "WaterCart #1 is interfering play on Hole #9" at course Weston Golf Club”,   
+       	"sound" : "default"
+  },
+ "maintenanceInterferingPayload" : {
+"courseId":"",
+"assetId":"",
+"assetName":"",
+"holeName":""
+}
+}
+2.8 Cart out off course (fiq_cart_out_off_course)
+Roles: FIQ_ADMIN, CUSTOMER_ADMIN, MAINTENANCE, GOLF_PRO
+It happens when a cart leaves course property boundary.
+List Of Notifications
+Not implemented on backend
+ 
+Push notification
+JSON body of push notification example:
+ 
+Single and multiple user:
+{
+"aps" : {
+         		"title" : "Cart Out off course",
+       		"alert" : "Cart Cart #24 is out off course",   
+       		"sound" : "default"
+   	},
+   	"cartOutOffCoursePayload" : {
+"courseId":"",
+"cartId":"",
+"cartName":"",
+"cartStatus":""
+}
+}
+2.9 Cart rotation (fiq_cart_rotation )
+Roles: GOLF_PRO, CUSTOMER_ADMIN
+Condition:
+To make decision system uses normal distribution algorithm. If rotation hours value below 20% these carts should be put in rotation (max 4 carts per notification with lowest rotation hours). If above 80% the carts should be taken out of rotation (max 4 carts per notification with highest rotation hours).
+List Of Notifications
+Not implemented on backend
+ 
+Push notification
+JSON body of push notification example:
+ 
+Single and multiple user:
+{
+"aps" : {
+         		"title" : "Cart Rotation",
+       	"alert" : "Cart Rotation for course 101 finished work on",   
+       	"sound" : "default"
+   },
+   "cartRotationPayload" : {
+"courseId":"",
+"assetsForRotation":""
+}
+}
+ 
+
