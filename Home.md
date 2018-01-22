@@ -80,10 +80,8 @@ Users with different role can see different set of type notifications in Notific
 Table #1 Roles And Visible Notifications Types
 
 | # | Role           | Notifications types     |
-| - |:--------------:| -----------------------:|
-| 1 | FIQ_ADMIN      | fiq_task_finished,      |
-|   |                | fiq_task_started,       |
-|   |                | fiq_cart_out_off_course | 
+| - |:--------------:| :-----------------------|
+| 1 | FIQ_ADMIN      | fiq_task_finished, fiq_task_started, fiq_cart_out_off_course|
 | 2 | CUSTOMER_ADMIN |   $12 |
 | 3 | MAINTENANCE    |    $1 |
 | 4 | GOLF_PRO
