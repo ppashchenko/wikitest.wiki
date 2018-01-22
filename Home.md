@@ -1,9 +1,11 @@
-Getting notifications
+### Getting notifications
+
 There are 2 ways to get notifications in iPhone application
-List Of Notifications
-Push Notifications
-1.1 List Of Notifications 
-Left menu -> Notifications
+* List Of Notifications
+* Push Notifications
+
+# 1.1 List Of Notifications 
+# Left menu -> Notifications
 
 It uses REST endpoint - GET {{url}}/events/searchByLoggedUser/byCourse?courseId=101&page=0&size=25
 In response we get JSON array of event objects:
