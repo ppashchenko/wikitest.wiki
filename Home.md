@@ -7,7 +7,7 @@ There are 2 ways to get notifications in iPhone application
 ## 1.1 List Of Notifications 
 Left menu -> Notifications
 
-
+![](https://github.com/ppashchenko/wikitest/blob/master/images/Screen%20Shot%202018-01-17%20at%2012.07.10.png?raw=true)
 
 It uses REST endpoint - GET {{url}}/events/searchByLoggedUser/byCourse?courseId=101&page=0&size=25
 In response we get JSON array of event objects:
@@ -76,7 +76,17 @@ In response we get JSON array of event objects:
 The “payload” field is different for different types of notifications
 Each notification row has an icon and 3 fields Title, Text and Time. The type of icon and content of these fields depends on notification - it describes in chapter 2 (Types of notifications)
 Users with different role can see different set of type notifications in Notification List:
+
 Table #1 Roles And Visible Notifications Types
+
+| # | Role           | Notifications types     |
+| - |:--------------:| -----------------------:|
+| 1 | FIQ_ADMIN      | fiq_task_finished,      |
+|   |                | fiq_task_started,       |
+|   |                | fiq_cart_out_off_course | 
+| 2 | CUSTOMER_ADMIN |   $12 |
+| 3 | MAINTENANCE    |    $1 |
+| 4 | GOLF_PRO
 
 Role
 Notification types
