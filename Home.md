@@ -1,10 +1,10 @@
-## 1. Getting notifications
+# 1. Getting notifications
 
 There are 2 ways to get notifications in iPhone application
 * List Of Notifications
 * Push Notifications
 
-### 1.1 List Of Notifications 
+## 1.1 List Of Notifications 
 Left menu -> Notifications
 
 ![](https://github.com/ppashchenko/wikitest/blob/master/images/Screen%20Shot%202018-01-17%20at%2012.07.10.png?raw=true)
@@ -103,13 +103,20 @@ Table #1 Roles And Visible Notifications Types
 ## 1.2 Push Notifications
 This notification receives (BE->SNS->APNS->iPhone) instantly when an event happens
 
+![](https://github.com/ppashchenko/wikitest/blob/master/images/Screen%20Shot%202018-01-17%20at%2013.52.23.png?raw=true)
+
 Each push notification has Title and Alert fields. Content of these fields depends on notification - it describes in chapter 2 (Types of notifications)
 .
-Push notifications settings 
-iPhone user can enable push notifications from iPhone Settings->FairwayIQ or from FairwayIQ application. After installing app push notifications are disabled by default  and when user go to More->Notifications and toggle the switcher “All Notification” the alert with asking for enable push notification appears. Also user can enable or disable particular type of push notification using switchers in this screen. Users with different role can see different set of type notifications in More->Notifications (see Table #1). 
+### *Push notifications settings* 
+iPhone user can enable push notifications from iPhone Settings->FairwayIQ or from FairwayIQ application. After installing app push notifications are disabled by default  and when user go to More->Notifications and toggle the switcher “All Notification” the alert with asking for enable push notification appears. Also user can enable or disable particular type of push notification using switchers in this screen. Users with different role can see different set of type notifications in More->Notifications (see Table #1 above). 
+
+![](https://github.com/ppashchenko/wikitest/blob/master/images/Screen%20Shot%202018-01-17%20at%2014.47.49.png?raw=true)
+
 
 REST endpoint to get Notifications settings:  GET {{url}}/users/notification
+
 Response:
+```json
 {
     "enableCourseStatusNotifications": true,
     "enableAssetStatusNotifications": true,
@@ -122,16 +129,24 @@ Response:
     "enableAreaPaceStatusNotifications": false,
     “enableTaskStatusNotifications”: true - (is missed for now)
 }
+```
+
 To change notifications setting call: PUT {{url}}/users/notification/\(type!)/\((enable ? "enable" : "disable"))?courseId=\(String(describing: course))
-2. Types of notifications
-2.1 Course pace status changed (fwiq_course_status_changed)
-Roles: CUSTOMER_ADMIN, GOLF_PRO
+
+# 2. Types of notifications
+## 2.1 Course pace status changed (fwiq_course_status_changed)
+_**Roles:**_ CUSTOMER_ADMIN, GOLF_PRO
+
 It happens in two cases:
-Course is playing behind benchmark. Course pace is more than 20% of benchmark - Alarm
-Course is ontime. Course pace is less than of benchmark - Ok
-2.1.1 Course is playing behind benchmark 
-List Of Notifications
+* Course is playing behind benchmark. Course pace is more than 20% of benchmark - Alarm
+* Course is ontime. Course pace is less than of benchmark - Ok
+
+### 2.1.1 Course is playing behind benchmark 
+
+_**List Of Notifications: **_
+
 JSON event object in Response example:
+```json
 {
             "id": 470528,
             "type": "fwiq_course_status_changed",
@@ -152,50 +167,64 @@ JSON event object in Response example:
             "message": "Course is on time",
             "hide": false
   }
-Notification Icon: 
-Title: Course name (for example “Weston Golf Club”)
-Text: “Course Pace Changed”
-Time: Field “created” from JSON event object with course time zone correction
-Displayed screen after tapping event row: Course Pace
-Push notification
+```
+
+_**Notification Icon:**_ ![](https://github.com/ppashchenko/wikitest/blob/master/images/pace-BEHIND.png?raw=true)
+
+_**Title:**_ Course name (for example “Weston Golf Club”)
+
+_**Text:**_ “Course Pace Changed”
+
+_**Time:**_ Field “created” from JSON event object with course time zone correction
+
+_**Displayed screen after tapping event row:**_ Course Pace
+
+_**Push notification: **_
 JSON body of push notification example:
+
 Single user:
+```json
 {
 "aps" : {
-         		"title" : "Course Alert ",
-       		"alert" : "Course is playing 14  minutes  behind",   
-       		"sound" : "default"
+            "title" : "Course Alert ",
+       	    "alert" : "Course is playing 14  minutes  behind",   
+       	    "sound" : "default"
    	},
    	"coursePayload" : {
-	"Id":"470527",
-"courseId":"101",
-"dateTime":"",
-"Pace":"",
-"currentCoursePaceDeltaInMinutes":"",
-"isCoursePaceDeltaPositive":""
- 
+	    "Id" : "470527",
+            "courseId" : "101",
+            "dateTime" : "",
+            "Pace" : "",
+            "currentCoursePaceDeltaInMinutes" : "",
+            "isCoursePaceDeltaPositive" : ""
     	}
 }
+```
 Multiple user:
+```json
 {
 "aps" : {
-         		"title" : "Course Alert ",
-       	"alert" : "Weston Golf Club is playing 14 minutes  behind",   
-       	"sound" : "default"
-  },
-  "coursePayload" : {
-	"Id":"470527",
-"courseId":"101",
-"dateTime":"",
-"Pace":"",
-"currentCoursePaceDeltaInMinutes":"",
-"isCoursePaceDeltaPositive":""
- 
-  }
+            "title" : "Course Alert ",
+       	    "alert" : "Weston Golf Club is playing 14 minutes  behind",   
+       	    "sound" : "default"
+        },
+        "coursePayload" : {
+	    "Id" : "470527",
+            "courseId" : "101",
+            "dateTime" : "",
+            "Pace" : "",
+            "currentCoursePaceDeltaInMinutes" : "",
+            "isCoursePaceDeltaPositive" : ""
+        }
 } 
-2.1.2 Course is ontime
-List Of Notifications
+```
+
+### 2.1.2 Course is ontime
+
+_**List Of Notifications: **_
+
 JSON event object in Response example:
+```json
 {
             "id": 470527,
             "type": "fwiq_course_status_changed",
@@ -216,54 +245,73 @@ JSON event object in Response example:
             "message": "Course is playing 0 minutes  behind",
             "hide": false
    }
-Notification Icon: 
-Title: Course name (for example “Weston Golf Club”)
-Text: “Course Pace Changed”
-Time: Field “created” from JSON event object with course time zone correction
-Displayed screen after tapping event row: Course Pace
-Push notification
+```
+_**Notification Icon:**_ ![](https://github.com/ppashchenko/wikitest/blob/master/images/pace-ON_TIME.png?raw=true) 
+
+_**Title:**_ Course name (for example “Weston Golf Club”)
+
+_**Text:**_ “Course Pace Changed”
+
+_**Time:**_ Field “created” from JSON event object with course time zone correction
+
+_**Displayed screen after tapping event row:**_ Course Pace
+
+_**Push notification:**_
+
 JSON body of push notification example:
+
 Single user:
+```json
 {
-"aps" : {
-         		"title" : "Course Alert ",
-       		"alert" : "Course is ontime",   
-       		"sound" : "default"
+        "aps" : {
+             "title" : "Course Alert ",
+       	     "alert" : "Course is ontime",   
+       	     "sound" : "default"
    	},
    	"coursePayload" : {
-"Id":"470527",
-"courseId":"101",
-"dateTime":"",
-"Pace":"",
-"currentCoursePaceDeltaInMinutes":"",
-"isCoursePaceDeltaPositive":""
+             "Id" : "470527",
+             "courseId" : "101",
+             "dateTime" : "",
+             "Pace" : "",
+             "currentCoursePaceDeltaInMinutes" : "",
+             "isCoursePaceDeltaPositive" : ""
     	}
 }
+```
+
 Multiple user
+```json
 {
-"aps" : {
-         		"title" : "Course Alert ",
-       	"alert" : "Weston Golf Club is ontime”,   
-       	"sound" : "default"
-  },
-  "coursePayload" : {
-	"Id":"470527",
-"courseId":"101",
-"dateTime":"",
-"Pace":"",
-"currentCoursePaceDeltaInMinutes":"",
-"isCoursePaceDeltaPositive":""
- 
-  }
+         "aps" : {
+             "title" : "Course Alert ",
+       	     "alert" : "Weston Golf Club is ontime”,   
+       	     "sound" : "default"
+         },
+         "coursePayload" : {
+	     "Id" : "470527",
+             "courseId" : "101",
+             "dateTime" : "",
+             "Pace" : "",
+             "currentCoursePaceDeltaInMinutes" : "",
+             "isCoursePaceDeltaPositive" : ""
+         }
 } 
-2.2 Area pace status changed (fiq_area_pace_status_changed)
-Roles: MAINTENANCE, CUSTOMER_ADMIN
+```
+
+## 2.2 Area pace status changed (fiq_area_pace_status_changed)
+
+_**Roles:**_ MAINTENANCE, CUSTOMER_ADMIN
+
 It happens in two cases:
-An area pace is more than 20% of benchmark - Warning
-An area pace is more than 50% of benchmark - Alarm
-2.2.1 An area pace is more than 20% of benchmark - Warning 
-List Of Notifications
+* An area pace is more than 20% of benchmark - Warning
+* An area pace is more than 50% of benchmark - Alarm
+
+### 2.2.1 An area pace is more than 20% of benchmark - Warning 
+
+_**List Of Notifications**_
+
 JSON event object in Response example:
+```json
 {
             "id": 572793,
             "type": "fiq_area_pace_status_changed",
@@ -287,51 +335,64 @@ JSON event object in Response example:
             "assetId": 7686,
             "hide": false
 }
-Notification Icon: 
-Title: Area name (for example “14th Fairway”)
-Text: “Pace status changed”
-Time: Field “created” from JSON event object with course time zone correction
-Displayed screen after tapping event row: Area Profile
-Push notification
+```
+_**Notification Icon:**_ ![](https://github.com/ppashchenko/wikitest/blob/master/images/pace-DELAYED.png?raw=true) 
+
+_**Title:**_ Area name (for example “14th Fairway”)
+
+_**Text:**_ “Pace status changed”
+
+_**Time:**_ Field “created” from JSON event object with course time zone correction
+
+_**Displayed screen after tapping event row:**_ Area Profile
+
+_**Push notification**_
+
 JSON body of push notification example:
+
 Single user:
+```json
 {
-"aps" : {
-         		"title" : "Area Alert ",
-       		"alert" : "14th Fairway is behind benchmark by 14 minutes",   
-       		"sound" : "default"
+        "aps" : {
+            "title" : "Area Alert ",
+       	    "alert" : "14th Fairway is behind benchmark by 14 minutes",   
+       	    "sound" : "default"
    	},
    	"areaPayload" : {
-"id":"",
-	"areaId":"",
-	"courseId":"",
-	"dateTime":"",
-	"paceStatus":"",
-	"taskType":"",
-	"paceInMilliseconds":"",
-	"benchmarkInMilliseconds":""
+            "id" : "",
+	    "areaId" : "",
+	    "courseId" : "",
+	    "dateTime" : "",
+	    "paceStatus" : "",
+	    "taskType" : "",
+	    "paceInMilliseconds" : "",
+	    "benchmarkInMilliseconds" : ""
     	}
 }
+```
+
 Multiple user:
+```json
 {
-"aps" : {
-         		"title" : "Area Alert ",
-       	"alert" : "14th Fairway is behind benchmark by 14 minutes on course Weston Golf Club",   
-       	"sound" : "default"
-  },
-  "coursePayload" : {
-	"id":"",
-	"areaId":"",
-	"courseId":"",
-	"dateTime":"",
-	"paceStatus":"",
-	"taskType":"",
-	"paceInMilliseconds":"",
-	"benchmarkInMilliseconds":""
-  }
+        "aps" : {
+            "title" : "Area Alert ",
+       	    "alert" : "14th Fairway is behind benchmark by 14 minutes on course Weston Golf Club",   
+       	    "sound" : "default"
+        },
+        "coursePayload" : {
+	    "id" : "",
+	    "areaId" : "",
+	    "courseId" : "",
+	    "dateTime" : "",
+	    "paceStatus" : "",
+	    "taskType" : "",
+	    "paceInMilliseconds" : "",
+	    "benchmarkInMilliseconds" : ""
+        }
 } 
+```
  
-2.2.2 An area pace is more than 50% of benchmark - Alarm 
+### 2.2.2 An area pace is more than 50% of benchmark - Alarm 
 List Of Notifications
 JSON event object in Response example:
 {
