@@ -4,11 +4,14 @@ There are 2 ways to get notifications in iPhone application
 * List Of Notifications
 * Push Notifications
 
-# 1.1 List Of Notifications 
-# Left menu -> Notifications
+## 1.1 List Of Notifications 
+Left menu -> Notifications
+
+
 
 It uses REST endpoint - GET {{url}}/events/searchByLoggedUser/byCourse?courseId=101&page=0&size=25
 In response we get JSON array of event objects:
+```json
 {"content": [
         {
             "id": 471049,
@@ -64,8 +67,12 @@ In response we get JSON array of event objects:
             "message": "BabyGator #4 started work on 6th Tee Box at 7:26 AM",
             "hide": false
         },
-…. Etc.
-]
+        //…. etc.
+     ]
+}
+
+```
+
 The “payload” field is different for different types of notifications
 Each notification row has an icon and 3 fields Title, Text and Time. The type of icon and content of these fields depends on notification - it describes in chapter 2 (Types of notifications)
 Users with different role can see different set of type notifications in Notification List:
@@ -885,4 +892,3 @@ Single and multiple user:
 }
 }
  
-
