@@ -10,6 +10,7 @@ Left menu -> Notifications
 ![](https://github.com/ppashchenko/wikitest/blob/master/images/Screen%20Shot%202018-01-17%20at%2012.07.10.png?raw=true)
 
 It uses REST endpoint - GET {{url}}/events/searchByLoggedUser/byCourse?courseId=101&page=0&size=25
+
 In response we get JSON array of event objects:
 ```json
 {"content": [
@@ -101,7 +102,7 @@ Table #1 Roles And Visible Notifications Types
 |   |                | fiq_cart_rotation |
 
 ## 1.2 Push Notifications
-This notification receives (BE->SNS->APNS->iPhone) instantly when an event happens
+This type of notifications receive (BE->SNS->APNS->iPhone) instantly when an event happens
 
 ![](https://github.com/ppashchenko/wikitest/blob/master/images/Screen%20Shot%202018-01-17%20at%2013.52.23.png?raw=true)
 
@@ -143,7 +144,7 @@ It happens in two cases:
 
 ### 2.1.1 Course is playing behind benchmark 
 
-_**List Of Notifications: **_
+_**List Of Notifications:**_
 
 JSON event object in Response example:
 ```json
@@ -179,7 +180,8 @@ _**Time:**_ Field “created” from JSON event object with course time zone cor
 
 _**Displayed screen after tapping event row:**_ Course Pace
 
-_**Push notification: **_
+_**Push notification:**_
+
 JSON body of push notification example:
 
 Single user:
@@ -203,9 +205,9 @@ Single user:
 Multiple user:
 ```json
 {
-"aps" : {
+        "aps" : {
             "title" : "Course Alert ",
-       	    "alert" : "Weston Golf Club is playing 14 minutes  behind",   
+            "alert" : "Weston Golf Club is playing 14 minutes  behind",   
        	    "sound" : "default"
         },
         "coursePayload" : {
@@ -221,7 +223,7 @@ Multiple user:
 
 ### 2.1.2 Course is ontime
 
-_**List Of Notifications: **_
+_**List Of Notifications:**_
 
 JSON event object in Response example:
 ```json
@@ -284,8 +286,8 @@ Multiple user
 {
          "aps" : {
              "title" : "Course Alert ",
-       	     "alert" : "Weston Golf Club is ontime”,   
-       	     "sound" : "default"
+       	     "alert" : "Weston Golf Club is ontime",
+             "sound" : "default"
          },
          "coursePayload" : {
 	     "Id" : "470527",
@@ -393,8 +395,11 @@ Multiple user:
 ```
  
 ### 2.2.2 An area pace is more than 50% of benchmark - Alarm 
-List Of Notifications
+
+_**List Of Notifications:**_
+
 JSON event object in Response example:
+```json
 {
             "id": 572796,
             "type": "fiq_area_pace_status_changed",
@@ -417,60 +422,81 @@ JSON event object in Response example:
             "message": "14th Fairway area pace status has been changed to alarm by Toro Sprayer #1250",
             "assetId": 7686,
             "hide": false
-        }
-Notification Icon: 
-Title: Area name (for example “14th Fairway”)
-Text: “Pace status changed”
-Time: Field “created” from JSON event object with course time zone correction
-Displayed screen after tapping event row: Area Profile
-Push notification
+}
+```
+
+_**Notification Icon:**_ ![](https://github.com/ppashchenko/wikitest/blob/master/images/pace-BEHIND.png?raw=true) 
+
+_**Title:**_ Area name (for example “14th Fairway”)
+
+_**Text:**_ “Pace status changed”
+
+_**Time:**_ Field “created” from JSON event object with course time zone correction
+
+_**Displayed screen after tapping event row:**_ Area Profile
+
+_**Push notification:**_
+
 JSON body of push notification example:
+
 Single user:
+```json
 {
-"aps" : {
-         		"title" : "Area Alert ",
-       		"alert" : "14th Fairway is behind benchmark by 14 minutes",   
-       		"sound" : "default"
+        "aps" : {
+             "title" : "Area Alert ",
+       	     "alert" : "14th Fairway is behind benchmark by 14 minutes",   
+             "sound" : "default"
    	},
    	"areaPayload" : {
-"id":"",
-	"areaId":"",
-	"courseId":"",
-	"dateTime":"",
-	"paceStatus":"",
-	"taskType":"",
-	"paceInMilliseconds":"",
-	"benchmarkInMilliseconds":""
+            "id" : "",
+	    "areaId" : "",
+	    "courseId" : "",
+	    "dateTime" : "",
+	    "paceStatus" : "",
+	    "taskType" : "",
+	    "paceInMilliseconds" : "",
+	    "benchmarkInMilliseconds" : ""
     	}
 }
+```
+
 Multiple user:
+```json
 {
-"aps" : {
-         		"title" : "Area Alert ",
-       	"alert" : "14th Fairway is behind benchmark by 14 minutes on course Weston Golf Club",   
-       	"sound" : "default"
-  },
-  "coursePayload" : {
-	"id":"",
-	"areaId":"",
-	"courseId":"",
-	"dateTime":"",
-	"paceStatus":"",
-	"taskType":"",
-	"paceInMilliseconds":"",
-	"benchmarkInMilliseconds":""
-  }
+        "aps" : {
+            "title" : "Area Alert ",
+       	    "alert" : "14th Fairway is behind benchmark by 14 minutes on course Weston Golf Club",   
+       	    "sound" : "default"
+        },
+        "coursePayload" : {
+	    "id" : "",
+	    "areaId" : "",
+	    "courseId" : "",
+	    "dateTime" : "",
+	    "paceStatus" : "",
+	    "taskType" : "",
+	    "paceInMilliseconds" : "",
+	    "benchmarkInMilliseconds" : ""
+       }
 } 
- 
-2.3 Asset pace status changed (fiq_asset_pace_status_changed)
-Roles: CUSTOMER_ADMIN, GOLF_PRO
+```
+
+
+## 2.3 Asset pace status changed (fiq_asset_pace_status_changed)
+
+_**Roles:**_ CUSTOMER_ADMIN, GOLF_PRO
+
 It happens when:
-An asset pace is more than 20% of benchmark - Warning
-An asset pace is more than 50% of benchmark - Alarm
-An asset is on pace - Ok
-2.3.1 An asset pace is more than 20% of benchmark - Warning 
-List Of Notifications
+* An asset pace is more than 20% of benchmark - Warning
+* An asset pace is more than 50% of benchmark - Alarm
+* An asset is on pace - Ok
+
+### 2.3.1 An asset pace is more than 20% of benchmark - Warning
+ 
+_**List Of Notifications:**_
+
 JSON event object in Response example:
+```json
 {
             "id": 537845,
             "type": "fiq_asset_pace_status_changed",
@@ -493,32 +519,48 @@ JSON event object in Response example:
             },
             "message": "Player J. Noone is slowing down. Player started on 1 at 9:10 AM",
             "hide": false
-   }
-Notification Icon: 
-Title: “Asset” + Asset name (for example “Cart 25”)
-Text: “Asset Pace Changed”
-Time: Field “created” from JSON event object with course time zone correction
-Displayed screen after tapping event row: Asset Profile
-Push notification
+}
+```
+
+_**Notification Icon:**_ ![](https://github.com/ppashchenko/wikitest/blob/master/images/pace-DELAYED.png?raw=true) 
+
+_**Title:**_ “Asset” + Asset name (for example “Cart 25”)
+
+_**Text:**_ “Asset Pace Changed”
+
+_**Time:**_ Field “created” from JSON event object with course time zone correction
+
+_**Displayed screen after tapping event row:**_ Asset Profile
+
+_**Push notification:**_
+
 JSON body of push notification example:
+
 For a single and multiple user:
+```json
 {
-"aps" : {
-         		"title" : "Asset Alert ",
-       		"alert" : "Player J. Noone is slowing down. Player started on 1 at 9:10 AM",   
-       		"sound" : "default"
+        "aps" : {
+            "title" : "Asset Alert ",
+       	    "alert" : "Player J. Noone is slowing down. Player started on 1 at 9:10 AM",   
+       	    "sound" : "default"
    	},
    	"assetPayload" : {
-"Id":"",
-"courseId":"",
-"assetId":"",
-"dateTime":"",
-"paceStatus":""
+            "Id" : "",
+            "courseId" : "",
+            "assetId" : "",
+            "dateTime" : "",
+            "paceStatus" : ""
+        }
 }
-}
-2.3.2 An asset pace is more than 50% of benchmark - Alarm
-List Of Notifications
+```
+
+### 2.3.2 An asset pace is more than 50% of benchmark - Alarm
+
+_**List Of Notifications:**_
+
 JSON event object in Response example:
+
+```json
 {
             "id": 537840,
             "type": "fiq_asset_pace_status_changed",
@@ -542,29 +584,41 @@ JSON event object in Response example:
             "message": "Cart Cart 25 is playing behind. Cart started on 1 at 8:56 AM",
             "hide": false
   }
-Push notification
+```
+
+_**Push notification:**_
+
 JSON body of push notification example:
+
 For a single and multiple user:
+```json
 {
-"aps" : {
-         		"title" : "Asset Alert ",
-       		"alert" : "Cart Cart 25 is playing behind. Cart started on 1 at 8:56 AM",   
-       		"sound" : "default"
+        "aps" : {
+            "title" : "Asset Alert ",
+       	    "alert" : "Cart Cart 25 is playing behind. Cart started on 1 at 8:56 AM",   
+       	    "sound" : "default"
    	},
    	"assetPayload" : {
-"Id":"",
-"courseId":"",
-"assetId":"",
-"dateTime":"",
-"paceStatus":""
+            "Id" : "",
+            "courseId" : "",
+            "assetId" : "",
+            "dateTime" : "",
+            "paceStatus" : ""
+       }
 }
-}
-Notification Icon: 
-Title: “Asset” + Asset name (for example “Cart 25”)
-Text: “Asset Pace Changed”
-Time: Field “created” from JSON event object with course time zone correction
-Displayed screen after tapping event row: Asset Profile
-2.3.3 An asset is on pace - Ok
+
+_**Notification Icon:**_ ![](https://github.com/ppashchenko/wikitest/blob/master/images/pace-BEHIND.png?raw=true) 
+
+_**Title:**_ “Asset” + Asset name (for example “Cart 25”)
+
+_**Text:**_ “Asset Pace Changed”
+
+_**Time:**_ Field “created” from JSON event object with course time zone correction
+
+_**Displayed screen after tapping event row:**_ Asset Profile
+
+
+### 2.3.3 An asset is on pace - Ok
 List Of Notifications
 JSON event object in Response example:
 {
