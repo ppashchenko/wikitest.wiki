@@ -1,4 +1,5 @@
-[1. Getting notification](#1)
+
+[1. Getting notification](#1.-getting-notifications)
 * [1.1 List Of Notifications](#1.1)
 * [1.2 Push notifications](#1.2)
 
@@ -13,7 +14,7 @@
 * [2.8 Cart out off course (fiq_cart_out_off_course)](#2.8)
 * [2.9 Cart rotation (fiq_cart_rotation)](#2.9)
 
-# 1. Getting notification
+# 1. Getting notifications
 
 There are 2 ways to get notifications in iPhone application
 * List Of Notifications
