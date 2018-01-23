@@ -160,8 +160,8 @@ To change notifications setting call: PUT {{url}}/users/notification/\(type!)/\(
 _**Roles:**_ CUSTOMER_ADMIN, GOLF_PRO
 
 It happens in two cases:
-* Course is playing behind benchmark. Course pace is more than 20% of benchmark - Alarm
-* Course is ontime. Course pace is less than of benchmark - Ok
+* Course is playing behind benchmark. Course pace is more than 1 minute of benchmark - Alarm
+* Course is ontime. Course pace is less or equal than benchmark. It happens after Alarm status - Ok
 
 ### 2.1.1 Course is playing behind benchmark 
 
@@ -326,8 +326,8 @@ Multiple user
 _**Roles:**_ MAINTENANCE, CUSTOMER_ADMIN
 
 It happens in two cases:
-* An area pace is more than 20% of benchmark - Warning
-* An area pace is more than 50% of benchmark - Alarm
+* An area pace is more than (5-9) minutes of benchmark - Warning
+* An area pace is more than 10 minutes of benchmark - Alarm
 
 ### 2.2.1 An area pace is more than 20% of benchmark - Warning 
 
@@ -508,8 +508,8 @@ Multiple user:
 _**Roles:**_ CUSTOMER_ADMIN, GOLF_PRO
 
 It happens when:
-* An asset pace is more than 20% of benchmark - Warning
-* An asset pace is more than 50% of benchmark - Alarm
+* An asset pace is more than 1 minute of benchmark - Warning (Behind) 
+* An asset pace is more than 5 minutes of benchmark - Alarm - (Delayed)
 * An asset is on pace - Ok
 
 ### 2.3.1 An asset pace is more than 20% of benchmark - Warning
@@ -998,7 +998,7 @@ For a single and multiple user:
 
 _**Roles:**_ CUSTOMER_ADMIN, MAINTENANCE
 
-It happens when a maintenance interfering play - Warning. When hole is played and maintenance asset entering.
+It happens when a maintenance interfering play - Warning. When hole is played and maintenance asset is entering.
 
 _**List Of Notifications:**_
 
