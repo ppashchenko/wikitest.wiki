@@ -1,5 +1,4 @@
-
-[1. Getting notification](#1.-getting-notifications)
+[1. Getting notification](#1)
 * [1.1 List Of Notifications](#1.1)
 * [1.2 Push notifications](#1.2)
 
@@ -14,21 +13,25 @@
 * [2.8 Cart out off course (fiq_cart_out_off_course)](#2.8)
 * [2.9 Cart rotation (fiq_cart_rotation)](#2.9)
 
-# 1. Getting notifications
+
+<a name="1"></a>
+# 1 Getting notifications
 
 There are 2 ways to get notifications in iPhone application
 * List Of Notifications
 * Push Notifications
 
-## 1.1 List Of Notifications 
-Left menu -> Notifications
+<a name="1.1"></a>
+## 1.1 List Of Notifications
+ 
+>Left menu -> Notifications
 
 ![](https://github.com/ppashchenko/wikitest/blob/master/images/Screen%20Shot%202018-01-17%20at%2012.07.10.png?raw=true)
 
 It uses REST endpoint - GET {{url}}/events/searchByLoggedUser/byCourse?courseId=101&page=0&size=25
 
 In response we get JSON array of event objects:
-```json
+```javascript
 {"content": [
         {
             "id": 471049,
@@ -83,20 +86,21 @@ In response we get JSON array of event objects:
             },
             "message": "BabyGator #4 started work on 6th Tee Box at 7:26 AM",
             "hide": false
-        },
-        //…. etc.
+        }, 
+        //etc.
      ]
 }
-
 ```
 
+
 The “payload” field is different for different types of notifications
-Each notification row has an icon and 3 fields Title, Text and Time. The type of icon and content of these fields depends on notification - it describes in chapter 2 (Types of notifications)
+Each notification row has an icon and 3 fields Title, Text and Time. The type of icon and content of these fields depends on notification - it describes in [chapter 2 Types of Notifications](#2).
 Users with different role can see different set of type notifications in Notification List:
 
-Table #1 Roles And Visible Notifications Types
+<a name="t1"></a>
+**Table #1** _Roles and types of notification._
 
-| # | Role           | Notifications types     |
+| # | Role           | Type of notification     |
 | - |:--------------:| :-----------------------|
 | 1 | FIQ_ADMIN      | fiq_task_finished,|
 |   |                | fiq_task_started,|
@@ -117,6 +121,7 @@ Table #1 Roles And Visible Notifications Types
 |   |                | fiq_cart_out_off_course,|
 |   |                | fiq_cart_rotation |
 
+<a name="1.2"></a>
 ## 1.2 Push Notifications
 This type of notifications receive (BE->SNS->APNS->iPhone) instantly when an event happens
 
@@ -125,7 +130,7 @@ This type of notifications receive (BE->SNS->APNS->iPhone) instantly when an eve
 Each push notification has Title and Alert fields. Content of these fields depends on notification - it describes in chapter 2 (Types of notifications)
 .
 ### *Push notifications settings* 
-iPhone user can enable push notifications from iPhone Settings->FairwayIQ or from FairwayIQ application. After installing app push notifications are disabled by default  and when user go to More->Notifications and toggle the switcher “All Notification” the alert with asking for enable push notification appears. Also user can enable or disable particular type of push notification using switchers in this screen. Users with different role can see different set of type notifications in More->Notifications (see Table #1 above). 
+iPhone user can enable push notifications from iPhone Settings->FairwayIQ or from FairwayIQ application. After installing app push notifications are disabled by default  and when user go to More->Notifications and toggle the switcher “All Notification” the alert with asking for enable push notification appears. Also user can enable or disable particular type of push notification using switchers in this screen. Users with different role can see different set of type notifications in More->Notifications ([see Table #1 above](#t1)). 
 
 ![](https://github.com/ppashchenko/wikitest/blob/master/images/Screen%20Shot%202018-01-17%20at%2014.47.49.png?raw=true)
 
@@ -133,7 +138,7 @@ iPhone user can enable push notifications from iPhone Settings->FairwayIQ or fro
 REST endpoint to get Notifications settings:  GET {{url}}/users/notification
 
 Response:
-```json
+```javascript
 {
     "enableCourseStatusNotifications": true,
     "enableAssetStatusNotifications": true,
@@ -144,7 +149,7 @@ Response:
     "enableTaskStartedNotifications": true,
     "enableCartOutOffCourseNotifications": false,
     "enableAreaPaceStatusNotifications": false,
-    "enableTaskStatusNotifications": true - (is missed on BE for now)
+    "enableTaskStatusNotifications": true // (it's missed on BE for now)
 }
 ```
 
@@ -163,7 +168,7 @@ It happens in two cases:
 _**List Of Notifications:**_
 
 JSON event object in Response example:
-```json
+```javascript
 {
             "id": 470528,
             "type": "fwiq_course_status_changed",
@@ -201,7 +206,7 @@ _**Push notification:**_
 JSON body of push notification example:
 
 Single user:
-```json
+```javascript
 {
 "aps" : {
             "title" : "Course Alert ",
@@ -219,7 +224,7 @@ Single user:
 }
 ```
 Multiple user:
-```json
+```javascript
 {
         "aps" : {
             "title" : "Course Alert ",
@@ -242,7 +247,7 @@ Multiple user:
 _**List Of Notifications:**_
 
 JSON event object in Response example:
-```json
+```javascript
 {
             "id": 470527,
             "type": "fwiq_course_status_changed",
@@ -279,7 +284,7 @@ _**Push notification:**_
 JSON body of push notification example:
 
 Single user:
-```json
+```javascript
 {
         "aps" : {
              "title" : "Course Alert ",
@@ -298,7 +303,7 @@ Single user:
 ```
 
 Multiple user
-```json
+```javascript
 {
          "aps" : {
              "title" : "Course Alert ",
@@ -329,7 +334,7 @@ It happens in two cases:
 _**List Of Notifications**_
 
 JSON event object in Response example:
-```json
+```javascript
 {
             "id": 572793,
             "type": "fiq_area_pace_status_changed",
@@ -369,7 +374,7 @@ _**Push notification**_
 JSON body of push notification example:
 
 Single user:
-```json
+```javascript
 {
         "aps" : {
             "title" : "Area Alert ",
@@ -390,7 +395,7 @@ Single user:
 ```
 
 Multiple user:
-```json
+```javascript
 {
         "aps" : {
             "title" : "Area Alert ",
@@ -415,7 +420,7 @@ Multiple user:
 _**List Of Notifications:**_
 
 JSON event object in Response example:
-```json
+```javascript
 {
             "id": 572796,
             "type": "fiq_area_pace_status_changed",
@@ -456,7 +461,7 @@ _**Push notification:**_
 JSON body of push notification example:
 
 Single user:
-```json
+```javascript
 {
         "aps" : {
              "title" : "Area Alert ",
@@ -477,7 +482,7 @@ Single user:
 ```
 
 Multiple user:
-```json
+```javascript
 {
         "aps" : {
             "title" : "Area Alert ",
@@ -512,7 +517,7 @@ It happens when:
 _**List Of Notifications:**_
 
 JSON event object in Response example:
-```json
+```javascript
 {
             "id": 537845,
             "type": "fiq_asset_pace_status_changed",
@@ -553,7 +558,7 @@ _**Push notification:**_
 JSON body of push notification example:
 
 For a single and multiple user:
-```json
+```javascript
 {
         "aps" : {
             "title" : "Asset Alert ",
@@ -576,7 +581,7 @@ _**List Of Notifications:**_
 
 JSON event object in Response example:
 
-```json
+```javascript
 {
             "id": 537840,
             "type": "fiq_asset_pace_status_changed",
@@ -607,7 +612,7 @@ _**Push notification:**_
 JSON body of push notification example:
 
 For a single and multiple user:
-```json
+```javascript
 {
         "aps" : {
             "title" : "Asset Alert ",
@@ -640,7 +645,7 @@ _**List Of Notifications:**_
 
 JSON event object in Response example:
 
-```json
+```javascript
 {
             "id": 537825,
             "type": "fiq_asset_pace_status_changed",
@@ -681,7 +686,7 @@ _**Push notification:**_
 JSON body of push notification example:
 
 For a single and multiple user:
-```json
+```javascript
 {
         "aps" : {
             "title" : "Asset Alert ",
@@ -706,7 +711,7 @@ It happens when task for an asset was started or resumed
 
 _**List Of Notifications:**_
 JSON event object in Response example:
-```json 
+```javascript 
 {
             "id": 612384,
             "type": "fiq_task_started",
@@ -756,7 +761,7 @@ _**Push notification:**_
 JSON body of push notification example:
 
 For a single and multiple user:
-```json
+```javascript
 {
         "aps" : {
             "title" : "Task Alert",
@@ -782,7 +787,7 @@ It happens when task for an asset was finished or canceled
 _**List Of Notifications:**_
 
 JSON event object in Response example:
-```json
+```javascript
 {
             "id": 572942,
             "type": "fiq_task_finished",
@@ -831,7 +836,7 @@ _**Push notification**_
 JSON body of push notification example:
 
 For a single and multiple user:
-```json
+```javascript
 {
         "aps" : {
             "title" : "Task Alert",
@@ -862,7 +867,7 @@ It happens when:
 _**List Of Notifications:**_
 
 JSON event object in Response example:
-```json
+```javascript
 {
             "id": 572794,
             "type": "fiq_task_pace_changed",
@@ -905,7 +910,7 @@ _**Push notification:**_
 JSON body of push notification example:
 
 For a single and multiple user:
-```json
+```javascript
 {
         "aps" : {
             "title" : "Task Alert",
@@ -928,7 +933,7 @@ For a single and multiple user:
 _**List Of Notifications:**_
 
 JSON event object in Response example:
-```json
+```javascript
 {
             "id": 572797,
             "type": "fiq_task_pace_changed",
@@ -971,7 +976,7 @@ _**Push notification:**_
 JSON body of push notification example:
 
 For a single and multiple user:
-```json
+```javascript
 {
         "aps" : {
             "title" : "Task Alert",
@@ -998,7 +1003,7 @@ It happens when a maintenance interfering play - Warning. When hole is played an
 _**List Of Notifications:**_
 
 JSON event object in Response example:
-```json 
+```javascript 
 {
             "id": 574878,
             "type": "fiq_maintenance_interfering_play",
@@ -1034,7 +1039,7 @@ _**Push notification:**_
 JSON body of push notification example:
  
 Single user:
-```json
+```javascript
 {
         "aps" : {
             "title" : "Maintenance interfering play",
@@ -1050,7 +1055,7 @@ Single user:
 }
 ```
 Multiple user:
-```json
+```javascript
 {
         "aps" : {
             "title" : "Maintenance interfering play",
@@ -1081,7 +1086,7 @@ _**Push notification:**_
 JSON body of push notification example:
  
 Single and multiple user:
-```json
+```javascript
 {
         "aps" : {
             "title" : "Cart Out off course",
@@ -1113,7 +1118,7 @@ _**Push notification:**_
 JSON body of push notification example:
  
 Single and multiple user:
-```json
+```javascript
 {
         "aps" : {
             "title" : "Cart Rotation",
