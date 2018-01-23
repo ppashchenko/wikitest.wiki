@@ -155,7 +155,9 @@ Response:
 
 To change notifications setting call: PUT {{url}}/users/notification/\(type!)/\((enable ? "enable" : "disable"))?courseId=\(String(describing: course))
 
+<a name="2"></a>
 # 2. Types of notifications
+<a name="2.1"></a>
 ## 2.1 Course pace status changed (fwiq_course_status_changed)
 _**Roles:**_ CUSTOMER_ADMIN, GOLF_PRO
 
@@ -321,6 +323,7 @@ Multiple user
 } 
 ```
 
+<a name="2.2"></a>
 ## 2.2 Area pace status changed (fiq_area_pace_status_changed)
 
 _**Roles:**_ MAINTENANCE, CUSTOMER_ADMIN
