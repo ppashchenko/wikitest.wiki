@@ -326,8 +326,8 @@ Multiple user
 _**Roles:**_ MAINTENANCE, CUSTOMER_ADMIN
 
 It happens in two cases:
-* An area pace is more than (5-9) minutes of benchmark - Warning
-* An area pace is more than 10 minutes of benchmark - Alarm
+* An area pace is more than (5-10) minutes of benchmark - Warning
+* An area pace is equal or more than 10 minutes of benchmark - Alarm
 
 ### 2.2.1 An area pace is more than 20% of benchmark - Warning 
 
@@ -508,8 +508,8 @@ Multiple user:
 _**Roles:**_ CUSTOMER_ADMIN, GOLF_PRO
 
 It happens when:
-* An asset pace is more than 1 minute of benchmark - Warning (Behind) 
-* An asset pace is more than 5 minutes of benchmark - Alarm - (Delayed)
+* An asset pace is more than (1-5) minutes of benchmark - Warning (Behind) 
+* An asset pace is equal or more than 5 minutes of benchmark - Alarm - (Delayed)
 * An asset is on pace - Ok
 
 ### 2.3.1 An asset pace is more than 20% of benchmark - Warning
@@ -859,7 +859,7 @@ For a single and multiple user:
 _**Roles:**_ CUSTOMER_ADMIN, MAINTENANCE
 
 It happens when:
-* asset is behind current schedule by more than 5 minutes on an area doing a task - Warning
+* asset is behind current schedule by more than (5-10) minutes on an area doing a task - Warning
 * asset is behind current schedule by more than 10 minutes on an area doing a task - Alarm
 
 ### 2.6.1 An asset is behind current schedule by more than 5 minutes on an area doing a task - Warning
