@@ -505,7 +505,7 @@ Multiple user:
 } 
 ```
 
-
+<a name="2.3"></a>
 ## 2.3 Asset pace status changed (fiq_asset_pace_status_changed)
 
 _**Roles:**_ CUSTOMER_ADMIN, GOLF_PRO
@@ -705,7 +705,7 @@ For a single and multiple user:
        }
 }
 ```
-
+<a name="2.4"></a>
 ## 2.4 Task started (fiq_task_started)
 
 _**Roles:**_ FIQ_ADMIN
@@ -780,7 +780,7 @@ For a single and multiple user:
          }
 }
 ```
-
+<a name="2.5"></a>
 ## 2.5 Task finished (fiq_task_finished)
 
 _**Roles:**_ FIQ_ADMIN
@@ -857,6 +857,7 @@ For a single and multiple user:
 }
 ```
 
+<a name="2.6"></a>
 ## 2.6 Task pace changed (fiq_task_pace_changed)
 
 _**Roles:**_ CUSTOMER_ADMIN, MAINTENANCE
@@ -996,7 +997,8 @@ For a single and multiple user:
        }
 }
 ```
- 
+
+<a name="2.7"></a> 
 ## 2.7 Maintenance interfering play (fiq_maintenance_interfering_play)
 
 _**Roles:**_ CUSTOMER_ADMIN, MAINTENANCE
@@ -1074,6 +1076,7 @@ Multiple user:
 }
 ```
 
+<a name="2.8"></a>
 ## 2.8 Cart out off course (fiq_cart_out_off_course)
 
 _**Roles:**_ FIQ_ADMIN, CUSTOMER_ADMIN, MAINTENANCE, GOLF_PRO
@@ -1105,6 +1108,7 @@ Single and multiple user:
 }
 ```
 
+<a name="2.9"></a>
 ## 2.9 Cart rotation (fiq_cart_rotation)
 
 _**Roles:**_ GOLF_PRO, CUSTOMER_ADMIN
